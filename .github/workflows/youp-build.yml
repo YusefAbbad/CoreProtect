@@ -1,5 +1,4 @@
-name: Build CoreProtect 25.0
-
+name: Build CoreProtect 25.0 DEVELOPMENT
 on:
   workflow_dispatch:
 
@@ -23,7 +22,7 @@ jobs:
           java-version: '25'
           cache: maven
       - name: Build with Maven
-        run: mvn -B verify
+        run: mvn -B -Dproject.branch=development verify
       - name: Verify JAR contents
         run: |
           test -s target/CoreProtect-25.0.jar
